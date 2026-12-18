@@ -85,6 +85,7 @@ h1, h2, h3, h4, .nav-brand {
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
   cursor: pointer;
+  text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
 
@@ -108,19 +109,11 @@ body.dark .nav-btn.active {
   margin-left: 0.25rem;
 }
 
-/* Layout & Pages */
+/* Layout */
 .container {
   max-width: 1080px;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 4rem;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
 }
 
 .eyebrow {
@@ -447,4 +440,101 @@ body.dark .btn-primary {
   justify-content: flex-end;
   gap: 0.6rem;
   margin-top: 1.25rem;
+}
+
+/* Contact map */
+.map-section {
+  margin-top: 2rem;
+}
+
+.map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.map-heading h2 {
+  margin-bottom: 0;
+}
+
+.map-count {
+  color: var(--accent);
+  background: rgba(13, 148, 136, 0.12);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#manoloFortichMap {
+  height: 470px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  z-index: 1;
+}
+
+.map-pin {
+  background: transparent;
+  border: none;
+}
+
+.map-pin span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+  transform: rotate(-45deg);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.leaflet-popup-content {
+  margin: 0.8rem 1rem;
+  line-height: 1.45;
+}
+
+.leaflet-popup-content span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.footer-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  #manoloFortichMap {
+    height: 390px;
+  }
+
+  .map-heading,
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

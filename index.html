@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ralph Roger Larano — Portfolio</title>
+  <title>Home — Ralph Roger Larano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,175 +11,41 @@
 </head>
 <body>
 
-  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="#home" class="nav-brand" data-section="home">Ralph Roger Larano</a>
+      <a href="index.html" class="nav-brand">Ralph Roger Larano</a>
       <nav class="nav-links">
-        <button class="nav-btn active" data-section="home">Home</button>
-        <button class="nav-btn" data-section="about">About</button>
-        <button class="nav-btn" data-section="activities">Activities</button>
-        <button class="nav-btn" data-section="contact">Contact</button>
+        <a href="index.html" class="nav-btn active">Home</a>
+        <a href="about.html" class="nav-btn">About</a>
+        <a href="activities.html" class="nav-btn">Activities</a>
+        <a href="contact.html" class="nav-btn">Contact</a>
         <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">🌙</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-
-    <!-- HOME SECTION -->
-    <section id="home" class="page active">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">PERSONAL PORTFOLIO • EST. 2026</p>
-          <h1>Ralph Roger Larano</h1>
-          <p class="subtitle">
-            Student &amp; aspiring developer — documenting projects, web experiments, and coursework one step at a time.
-          </p>
-          <div class="hero-actions">
-            <button class="btn-primary" data-goto="activities">View Activities →</button>
-            <button class="btn-secondary" data-goto="about">About Me</button>
-          </div>
-        </div>
-        <div class="hero-card">
-          <img
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
-            alt="Scenic mountain view"
-            class="hero-img"
-          />
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">PERSONAL PORTFOLIO • EST. 2026</p>
+        <h1>Ralph Roger Larano</h1>
+        <p class="subtitle">
+          Student &amp; aspiring developer — documenting projects, web experiments, and coursework one step at a time.
+        </p>
+        <div class="hero-actions">
+          <a href="activities.html" class="btn-primary">View Activities →</a>
+          <a href="about.html" class="btn-secondary">About Me</a>
         </div>
       </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="page">
-      <p class="eyebrow">CHAPTER I</p>
-      <h2>About Me</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Ralph Roger Larano</h3>
-          <p class="accent-text">20 years old • Student &amp; Developer</p>
-          <p class="body-text">
-            Welcome to my personal portfolio. This website serves as a clean archive of my growth, projects, and coursework.
-          </p>
-          <p class="quote">"Always Trust The Process"</p>
-          <h4 class="subhead">Skills &amp; Tools</h4>
-          <ul class="skills-list">
-            <li>HTML5 &amp; Semantic Markup</li>
-            <li>CSS3 &amp; Responsive Design</li>
-            <li>JavaScript Basics</li>
-            <li>Event-Driven Programming</li>
-            <li>Visual Studio Code</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h4 class="subhead" style="margin-top:0;">Details</h4>
-          <div class="detail-row">
-            <span>Full Name</span>
-            <strong>Ralph Roger Larano</strong>
-          </div>
-          <div class="detail-row">
-            <span>Age</span>
-            <strong>20</strong>
-          </div>
-          <div class="detail-row">
-            <span>Focus</span>
-            <strong>Web &amp; Event-Driven Programming</strong>
-          </div>
-        </div>
+      <div class="hero-card">
+        <img
+          src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/654301643_2231489560592267_3506841261511430329_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s960x960&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFQROs_cSXYk1lij3eKcksb4OXK630Fgajg5crrfQWBqIeGILeQReMNn5tch-RHF3eRQ_8HnNNlUhiy5QF1z18u&_nc_ohc=m8o6bAQJfkwQ7kNvwGs5jIU&_nc_oc=AdpkTtfIK--jYJQmTpVHdwnBI22mlezCiUdCV5Zrs4EhePpQZXXFPUWTt5oS8BTH0pw&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=kZDTiz9Z9KSkyZEL1X4Kzw&_nc_ss=7b3a8&oh=00_AQWHbcImcNaDjMqlaAsQR_IqEBshXAyQNHQYP08ZCC3HjQ&oe=6B2B0476"
+          alt="Scenic mountain view"
+          class="hero-img"
+        />
       </div>
-    </section>
-
-    <!-- ACTIVITIES SECTION -->
-    <section id="activities" class="page">
-      <div class="section-header">
-        <div>
-          <p class="eyebrow">CHAPTER II</p>
-          <h2>Activities</h2>
-          <p class="subtitle">Click <strong>Open →</strong> on any card to launch the activity directly inside the page.</p>
-        </div>
-        <button id="openModalBtn" class="btn-primary">+ Add Activity</button>
-      </div>
-      <div id="activitiesGrid" class="grid-2"></div>
-    </section>
-
-    <!-- IN-PAGE ACTIVITY VIEWER -->
-    <section id="viewer" class="page">
-      <div class="viewer-bar">
-        <button id="backToActivitiesBtn" class="btn-secondary">← Back to Activities</button>
-        <div class="viewer-title">
-          <h3 id="viewerTitle">Activity</h3>
-          <span id="viewerBadge" class="badge">Live Preview</span>
-        </div>
-        <a id="viewerExternalLink" href="#" target="_blank" rel="noopener" class="btn-secondary hidden">Open in New Tab ↗</a>
-      </div>
-      <div class="viewer-frame-wrap">
-        <iframe id="activityFrame" title="Activity Viewer" sandbox="allow-scripts allow-forms allow-modals allow-same-origin"></iframe>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="page">
-      <p class="eyebrow">CHAPTER III</p>
-      <h2>Contact</h2>
-      <div class="grid-2">
-        <div class="card">
-          <p class="body-text">Feel free to reach out for collaborations, school projects, or feedback.</p>
-          <div class="detail-row">
-            <span>Name</span>
-            <strong>Ralph Roger Larano</strong>
-          </div>
-          <div class="detail-row">
-            <span>Email</span>
-            <strong>ralph.larano@example.com</strong>
-          </div>
-          <div class="detail-row">
-            <span>Location</span>
-            <strong>Philippines</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ADD ACTIVITY MODAL -->
-  <div id="activityModal" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Add New Activity</h3>
-        <button id="closeModalIcon" class="icon-close" aria-label="Close">×</button>
-      </div>
-      <form id="activityForm">
-        <label for="actTitle">Title</label>
-        <input type="text" id="actTitle" placeholder="e.g. Activity 2" required />
-
-        <label for="actDesc">Short Description</label>
-        <textarea id="actDesc" rows="2" placeholder="e.g. Responsive layout and form exercise." required></textarea>
-
-        <label for="actType">Activity Type</label>
-        <select id="actType">
-          <option value="code">Paste HTML/CSS/JS Code (runs inside the app)</option>
-          <option value="url">External Link / URL (https://...)</option>
-        </select>
-
-        <div id="codeField">
-          <label for="actCode">HTML Code</label>
-          <textarea id="actCode" rows="6" placeholder="Paste your activity's HTML code here..."></textarea>
-        </div>
-
-        <div id="urlField" class="hidden">
-          <label for="actUrl">URL or Local File Path</label>
-          <input type="text" id="actUrl" placeholder="e.g. https://example.com or act2/index.html" />
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" id="closeModalBtn" class="btn-secondary">Cancel</button>
-          <button type="submit" class="btn-primary">Save Activity</button>
-        </div>
-      </form>
     </div>
-  </div>
+  </main>
 
   <script src="script.js"></script>
 </body>

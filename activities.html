@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activities — Ralph Roger Larano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Ralph Roger Larano</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="about.html" class="nav-btn">About</a>
+        <a href="activities.html" class="nav-btn active">Activities</a>
+        <a href="contact.html" class="nav-btn">Contact</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Activities List View -->
+    <section id="activitiesListSection">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">CHAPTER II</p>
+          <h2>Activities</h2>
+          <p class="subtitle">Click <strong>Open →</strong> on any card to launch the activity directly.</p>
+        </div>
+        <button id="openModalBtn" class="btn-primary">+ Add Activity</button>
+      </div>
+      <div id="activitiesGrid" class="grid-2"></div>
+    </section>
+
+    <!-- In-Page Activity Viewer (Hidden until you click Open →) -->
+    <section id="viewerSection" class="hidden">
+      <div class="viewer-bar">
+        <button id="backToActivitiesBtn" class="btn-secondary">← Back to Activities</button>
+        <div class="viewer-title">
+          <h3 id="viewerTitle">Activity</h3>
+          <span id="viewerBadge" class="badge">Live Preview</span>
+        </div>
+        <a id="viewerExternalLink" href="#" target="_blank" rel="noopener" class="btn-secondary hidden">Open in New Tab ↗</a>
+      </div>
+      <div class="viewer-frame-wrap">
+        <iframe id="activityFrame" title="Activity Viewer" sandbox="allow-scripts allow-forms allow-modals allow-same-origin"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD ACTIVITY MODAL -->
+  <div id="activityModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add New Activity</h3>
+        <button id="closeModalIcon" class="icon-close" aria-label="Close">×</button>
+      </div>
+      <form id="activityForm">
+        <label for="actTitle">Title</label>
+        <input type="text" id="actTitle" placeholder="e.g. Activity 2" required />
+
+        <label for="actDesc">Short Description</label>
+        <textarea id="actDesc" rows="2" placeholder="e.g. Responsive layout and form exercise." required></textarea>
+
+        <label for="actType">Activity Type</label>
+        <select id="actType">
+          <option value="code">Paste HTML/CSS/JS Code (runs inside the page)</option>
+          <option value="url">Folder Path or URL (e.g. act2/index.html)</option>
+        </select>
+
+        <div id="codeField">
+          <label for="actCode">HTML Code</label>
+          <textarea id="actCode" rows="6" placeholder="Paste your activity's HTML code here..."></textarea>
+        </div>
+
+        <div id="urlField" class="hidden">
+          <label for="actUrl">URL or Local File Path</label>
+          <input type="text" id="actUrl" placeholder="e.g. act2/index.html or https://example.com" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="closeModalBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Ralph Roger Larano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">Ralph Roger Larano</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="about.html" class="nav-btn">About</a>
+        <a href="activities.html" class="nav-btn">Activities</a>
+        <a href="contact.html" class="nav-btn active">Contact</a>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">CHAPTER III</p>
+    <h2>Contact</h2>
+    <div class="grid-2">
+      <div class="card">
+        <p class="body-text">Feel free to reach out for collaborations, school projects, or feedback.</p>
+        <div class="detail-row">
+          <span>Name</span>
+          <strong>Ralph Roger Larano</strong>
+        </div>
+        <div class="detail-row">
+          <span>Email</span>
+          <strong>ralph.larano@example.com</strong>
+        </div>
+        <div class="detail-row">
+          <span>Location</span>
+          <strong>Philippines</strong>
+        </div>
+      </div>
+    </div>
+
+    <section class="map-section" aria-labelledby="mapHeading">
+      <div class="map-heading">
+        <div>
+          <p class="eyebrow">MANOLO FORTICH, BUKIDNON</p>
+          <h2 id="mapHeading">Important Locations</h2>
+        </div>
+        <span class="map-count">10 pinned locations</span>
+      </div>
+      <div id="manoloFortichMap" role="region" aria-label="Map of important locations in Manolo Fortich, Bukidnon"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Ralph Roger Larano</p>
+      <p>&copy; 2026 Personal Portfolio</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const locations = [
+      { name: "Manolo Fortich Municipal Hall", coords: [8.3717309, 124.8565153], type: "Municipal government" },
+      { name: "Manolo Fortich Municipal Police Station", coords: [8.3695445, 124.8680586], type: "Police station" },
+      { name: "Manolo Fortich Fire Station", coords: [8.3693533, 124.8679534], type: "Fire station" },
+      { name: "Bukidnon Provincial Hospital", coords: [8.3844048, 124.8388240], type: "Hospital" },
+      { name: "Manolo Fortich Public Market", coords: [8.3657193, 124.8650061], type: "Public market" },
+      { name: "Manolo Fortich National High School", coords: [8.3691279, 124.8627931], type: "School" },
+      { name: "Manolo Fortich Central Elementary School", coords: [8.3693917, 124.8643326], type: "School" },
+      { name: "Sto. Nino Parish de Alae", coords: [8.4242418, 124.8139144], type: "Church" },
+      { name: "Dahilayan Adventure Park", coords: [8.2025293, 124.8586266], type: "Tourist attraction" },
+      { name: "Manolo Fortich Water District", coords: [8.3658969, 124.8644210], type: "Utility office" }
+    ];
+
+    const map = L.map("manoloFortichMap", {
+      scrollWheelZoom: false
+    }).setView([8.3717, 124.8565], 13);
+
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ'
+    }).addTo(map);
+
+    const markerIcon = L.divIcon({
+      className: "map-pin",
+      html: "<span></span>",
+      iconSize: [28, 28],
+      iconAnchor: [14, 28],
+      popupAnchor: [0, -26]
+    });
+
+    locations.forEach((location) => {
+      L.marker(location.coords, { icon: markerIcon })
+        .addTo(map)
+        .bindPopup(`<strong>${location.name}</strong><br><span>${location.type}</span>`);
+    });
+
+    const bounds = L.latLngBounds(locations.map((location) => location.coords));
+    map.fitBounds(bounds, { padding: [35, 35] });
+  </script>
+</body>
+</html>
