@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Forecast Application</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body { font-family: Arial; margin: 20px; }
+.container, .forecast-container { display: flex; gap: 15px; flex-wrap: wrap; }
+#map { height: 500px; flex: 1; min-width: 300px; }
+.weather-info { flex: 1; min-width: 250px; }
+.forecast-card { flex: 1; min-width: 150px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; text-align: center; }
+.forecast-card img { width: 80px; }
+button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+.popup-weather { text-align: center; }
+.popup-weather img { width: 60px; }
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    #map { height: 400px; flex: none; }
+}
+</style>
+</head>
+<body>
+
+<h1>Weather Forecast Application</h1>
+
+<h2>Select Location</h2>
+<button onclick="getGPSLocation()">Use My GPS</button>
+<button onclick="getWeather()">Manual Location</button>
+
+<button onclick="toggleTemperature()" id="tempToggle">Switch to °F</button>
+<p id="locationResult">Select a location to view weather information.</p>
+<hr>
+
+<div class="container">
+    <div id="map"></div>
+    <div class="weather-info" id="weatherResult">
+        <h2>Current Weather</h2>
+    </div>
+</div>
+
+<hr>
+<div id="forecastResult"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+const apiKey = "b0fe8bea9213a6a9bfd06d8986cdab9f";
+let temperatureUnit = "metric";
+
+// Initialize Map
+
+const map = L.map('map').setView([8.360, 124.868], 15);
+
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+});
+
+const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri'
+});
+
+satellite.addTo(map);
+L.control.layers({ "OpenStreetMap": osm, "Satellite": satellite }).addTo(map);
+
+let marker;
+
+// Manual City Search
+
+// Save Last Searched City
+function saveLastCity(city) {
+    localStorage.setItem("lastCity", city);
+}
+
+// Toggle Celsius and Fahrenheit
+
+function toggleTemperature() {
+    temperatureUnit = temperatureUnit === "metric" ? "imperial" : "metric";
+
+    document.getElementById("tempToggle").innerHTML =
+        temperatureUnit === "metric" ? "Switch to °F" : "Switch to °C";
+
+    // Reload the current location's weather
+    if (marker) {
+        const position = marker.getLatLng();
+        getWeatherByCoordinates(position.lat, position.lng);
+    }
+}
+
+async function getWeather() {
+    const city = prompt("Enter a city name:");
+    if (!city) return;
+
+    try {
+       const response = await fetch(
+    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=${temperatureUnit}`
+);
+
+        if (!response.ok) throw new Error("City not found.");
+
+        const data = await response.json();
+
+saveLastCity(data.name);
+getWeatherByCoordinates(data.coord.lat, data.coord.lon);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// Map Click
+
+map.on('click', e => {
+    getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
+});
+
+// Get Current Weather and Forecast
+
+// Search Weather By City Name
+async function getWeatherByCity(city) {
+    try {
+        const response = await fetch(
+    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=${temperatureUnit}`
+);
+
+        if (!response.ok) throw new Error("City not found.");
+
+        const data = await response.json();
+
+        getWeatherByCoordinates(data.coord.lat, data.coord.lon);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// Load Last Searched City When Page Opens
+window.onload = function() {
+    const lastCity = localStorage.getItem("lastCity");
+
+    if (lastCity) {
+        getWeatherByCity(lastCity);
+    }
+};
+
+async function getWeatherByCoordinates(lat, lon) {
+    document.getElementById("locationResult").innerHTML = "⏳ Loading weather...";
+
+    try {
+        const url = `https://api.openweathermap.org/data/2.5/`;
+
+        const params = `lat=${lat}&lon=${lon}&appid=${apiKey}&units=${temperatureUnit}`;
+
+        // Current Weather
+
+        const response = await fetch(`${url}weather?${params}`);
+        if (!response.ok) throw new Error("Unable to retrieve weather.");
+
+        const data = await response.json();
+        const name = `${data.name}, ${data.sys.country}`;
+        const icon = data.weather[0].icon;
+        const description = data.weather[0].description;
+
+        document.getElementById("locationResult").innerHTML = `Location: ${name}`;
+
+        document.getElementById("weatherResult").innerHTML = `
+            <h2>Current Weather</h2>
+            <h3>${name}</h3>
+            <img src="https://openweathermap.org/img/wn/${icon}@2x.png">
+            <p>Temperature: ${data.main.temp} °${temperatureUnit === "metric" ? "C" : "F"}</p>
+            <p>Weather: ${description}</p>
+            <p>Humidity: ${data.main.humidity}%</p>
+            <p>Wind Speed: ${data.wind.speed} ${temperatureUnit === "metric" ? "m/s" : "mph"}</p>
+            <p>Coordinates: ${lat.toFixed(4)}, ${lon.toFixed(4)}</p>
+        `;
+
+        // Update Map Marker
+
+        if (marker) marker.setLatLng([lat, lon]);
+        else marker = L.marker([lat, lon]).addTo(map);
+
+        marker.bindPopup(`
+            <div class="popup-weather">
+                <h3>${name}</h3>
+                <img src="https://openweathermap.org/img/wn/${icon}@2x.png">
+                <h2>${data.main.temp} °${temperatureUnit === "metric" ? "C" : "F"}</h2>
+                <p>${description}</p>
+                <p>Humidity: ${data.main.humidity}%</p>
+            </div>
+        `).openPopup();
+
+        map.flyTo([lat, lon], 15);
+
+        // Five-Day Forecast
+
+        const forecastResponse = await fetch(`${url}forecast?${params}`);
+        if (!forecastResponse.ok) throw new Error("Unable to retrieve forecast.");
+
+        const forecastData = await forecastResponse.json();
+
+        document.getElementById("forecastResult").innerHTML = `
+            <h2>5-Day Weather Forecast</h2>
+            <div class="forecast-container">
+                ${forecastData.list.filter(item => item.dt_txt.includes("12:00:00")).map(item => `
+                    <div class="forecast-card">
+                        <h3>${new Date(item.dt_txt).toDateString()}</h3>
+                        <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png">
+                        <h2>${item.main.temp} °${temperatureUnit === "metric" ? "C" : "F"}</h2>
+                        <p>${item.weather[0].description}</p>
+                        <p>Humidity: ${item.main.humidity}%</p>
+                        <p>Wind: ${item.wind.speed} ${temperatureUnit === "metric" ? "m/s" : "mph"}</p>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+    } catch (error) {
+        document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
+        alert(error.message);
+    }
+}
+
+</script>
+
+</body>
+</html>

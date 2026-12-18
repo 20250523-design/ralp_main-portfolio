@@ -1,0 +1,16 @@
+[
+    {
+        "name" : "Student Welfare and Development Center",
+        "title" : "SWDC",
+        "lat" :8.360176,
+        "lng" : 124.867541,
+         "image" : "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWhvc3ZndXNmNDFraWR2M244M2xjNHhicGUzZmo0cHdldXd2Nmg3cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/UdfgQT5Pzs7G8/giphy.gif"
+    },
+    {
+        "name" : "NBSC Covered Court",
+        "title" : "NBSC CC",
+        "lat" :8.359992,
+        "lng" : 124.868861,
+        "image" : "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWhvc3ZndXNmNDFraWR2M244M2xjNHhicGUzZmo0cHdldXd2Nmg3cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/mIaG1KD3jlUyPTp1QW/giphy.gif"
+    }
+]
